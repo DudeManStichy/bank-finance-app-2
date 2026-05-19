@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bank App — Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">💰 Vault</div>
+      <div class="balance-pill">
+        Balance: <span id="balance">$0.00</span>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <section class="summary">
+        <div class="card income-card">
+          <p class="card-label">Total Income</p>
+          <p class="card-amount" id="total-income">$0.00</p>
+        </div>
+        <div class="card expense-card">
+          <p class="card-label">Total Expenses</p>
+          <p class="card-amount" id="total-expense">$0.00</p>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="section-title">Add Transaction</h2>
+        <div class="form">
+          <input type="text" id="desc" placeholder="Description (e.g. Salary, Rent)" />
+          <input type="number" id="amount" placeholder="Amount" min="0" step="0.01" />
+          <div class="type-toggle">
+            <button class="toggle-btn active" id="btn-income" onclick="setType('income')">+ Income</button>
+            <button class="toggle-btn" id="btn-expense" onclick="setType('expense')">− Expense</button>
+          </div>
+          <button class="submit-btn" onclick="addTransaction()">Add</button>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <h2 class="section-title">History</h2>
+        <ul id="transaction-list" class="transaction-list">
+          <li class="empty-state">No transactions yet.</li>
+        </ul>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
